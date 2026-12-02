@@ -1,0 +1,49 @@
+{
+  "name": "viewer-desktop",
+  "productName": "JSON MD View",
+  "version": "1.0.0",
+  "description": "Offline desktop JSON and Markdown viewer. Runs entirely on your machine; nothing is uploaded or stored.",
+  "author": "Murali Prasanth D",
+  "license": "MIT",
+  "private": true,
+  "main": "out/main.js",
+  "scripts": {
+    "web": "node scripts/copy-web.mjs",
+    "compile": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "start": "npm run web && npm run compile && electron .",
+    "dist": "npm run web && npm run compile && electron-builder --linux AppImage",
+    "check": "npm run typecheck && npm run test"
+  },
+  "build": {
+    "appId": "io.github.muraliprasanth.jsonmdview",
+    "productName": "JSON MD View",
+    "artifactName": "${name}-${version}-${arch}.${ext}",
+    "files": [
+      "out/**",
+      "app-web/**",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Development",
+      "icon": "build/icon.png",
+      "executableName": "json-md-view",
+      "syncDesktopName": true
+    },
+    "directories": {
+      "output": "release"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "electron": "45.3.4",
+    "electron-builder": "26.17.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  },
+  "desktopName": "json-md-view.desktop"
+}
